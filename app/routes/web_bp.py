@@ -96,7 +96,7 @@ def listar_produtos_view():
 
 @web_bp.route("/produtos/novo", methods=["GET", "POST"])
 def novo_produto_view():
-    categorias = produtos_controller.listar_todas_categorias()
+    categorias = categorias_controller.listar_todas_categorias()
     if request.method == "POST":
         nome = request.form.get("nome")
         preco = float(request.form.get("preco", 0))
@@ -111,7 +111,7 @@ def novo_produto_view():
 @web_bp.route("/produtos/editar/<int:id>", methods=["GET", "POST"])
 def editar_produto_view(id):
     produto = produtos_controller.obter_produto(id)
-    categorias = produtos_controller.listar_todas_categorias()
+    categorias = categorias_controller.listar_todas_categorias()
     if request.method == "POST":
         nome = request.form.get("nome")
         preco = float(request.form.get("preco", 0))
