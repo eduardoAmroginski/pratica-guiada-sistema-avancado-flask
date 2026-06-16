@@ -1,0 +1,51 @@
+<!-- Arquivo: app/templates/painel.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Formulário de Usuários -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm mb-4">
+            <h4>1. Novo Usuário</h4>
+            <form action="/cadastrar_usuario" method="POST">
+                <input type="text" name="nome" class="form-control mb-2" placeholder="Nome" required>
+                <input type="email" name="email" class="form-control mb-2" placeholder="E-mail" required>
+                <input type="password" name="senha" class="form-control mb-2" placeholder="Senha" required>
+                <button type="submit" class="btn btn-primary w-100">Salvar Usuário</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Formulário de Categorias -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm mb-4">
+            <h4>2. Nova Categoria</h4>
+            <form action="/cadastrar_categoria" method="POST">
+                <input type="text" name="nome_categoria" class="form-control mb-2" placeholder="Nome da Categoria" required>
+                <button type="submit" class="btn btn-success w-100">Salvar Categoria</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Formulário de Produtos -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm mb-4">
+            <h4>3. Novo Produto</h4>
+            <form action="/cadastrar_produto" method="POST">
+                <input type="text" name="nome" class="form-control mb-2" placeholder="Nome do Produto" required>
+                <input type="number" name="preco" step="0.01" class="form-control mb-2" placeholder="Preço (Ex: 50.00)" required>
+                
+                <!-- Puxando categorias do banco com Jinja2 -->
+                <select name="categoria_id" class="form-select mb-3" required>
+                    <option value="">Selecione uma Categoria...</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat.id }}">{{ cat.nome }}</option>
+                    {% endfor %}
+                </select>
+                
+                <button type="submit" class="btn btn-warning w-100">Salvar Produto</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
